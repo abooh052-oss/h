@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bizchat-app
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+    disk:
+      name: bizchat-disk
+      mountPath: /app/uploads
+      sizeGB: 1
